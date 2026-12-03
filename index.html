@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="AI 投顾轻量研究看板。查看全球市场周报、行业观点、A 股盘后复盘、估值试算及研究技能。">
+<title>AI 投顾看板</title>
+<style>
+:root{color-scheme:light;--ink:#142b30;--muted:#4a6167;--teal:#086b62;--dark:#173b3d;--line:#dce6e5;--paper:#fff;--background:#f1f5f4;--gain:#9b3829;--loss:#176653;font-family:system-ui,"Microsoft YaHei","PingFang SC",sans-serif;font-size:16px}
+*{box-sizing:border-box}body{margin:0;background:var(--background);color:var(--ink);line-height:1.65}a{color:var(--teal);text-underline-offset:3px}button,input,select{font:inherit}button,select{cursor:pointer}a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #e0a556;outline-offset:3px}h1,h2,h3,p{margin-top:0}h1,h2,h3{line-height:1.3}h1{font-size:clamp(2rem,5vw,3.6rem);letter-spacing:-.045em;margin-bottom:.6rem}h2{font-size:clamp(1.55rem,3vw,2.05rem);margin-bottom:.35rem}h3{font-size:1.15rem;margin-bottom:.5rem}header{background:#102d30;color:white}header .wrap{display:flex;align-items:center;justify-content:space-between;gap:.75rem;min-height:56px;font-size:.88rem;color:#d2e8e5}header a{font-weight:750;color:white;text-decoration:none}.wrap{width:min(1130px,calc(100% - 40px));margin-inline:auto}.intro{padding:clamp(1.35rem,3.5vw,2.9rem) 0 1.2rem}.intro p{margin-bottom:0;color:var(--muted)}
+nav{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;padding:5px;border:1px solid var(--line);background:var(--paper);border-radius:14px;margin-bottom:1.25rem}nav a{padding:.63rem .52rem;text-align:center;font-weight:740;line-height:1.35;border-radius:9px;color:var(--muted);text-decoration:none}nav a:hover{background:#eff7f5}nav a[aria-current="page"]{background:var(--dark);color:white}section[hidden]{display:none}.heading{padding:.2rem .1rem .6rem}.meta,.caption,.sources{font-size:.875rem;color:var(--muted)}.heading p,.caption{margin:0}.callout{padding:1.1rem 1.24rem;border-left:4px solid #3f9688;background:#e6f2ef;border-radius:0 12px 12px 0;margin-bottom:1rem}.callout p:last-child,.card p:last-child{margin-bottom:0}.grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:1rem}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin-bottom:1rem}.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:1.05rem 1.15rem;min-width:0}.card + .card.stacked{margin-top:1rem}.full{margin-top:1rem}.gain{color:var(--gain)}.loss{color:var(--loss)}.table-wrap{overflow:auto}.quote{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}.quote th,.quote td{padding:.55rem .33rem;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}.quote th:first-child,.quote td:first-child{text-align:left}.quote th{color:var(--muted);font-weight:700;font-size:.86rem}.quote tr:last-child td{border-bottom:0}.source-list{display:flex;gap:.25rem 1rem;flex-wrap:wrap;margin-top:.6rem}.source-list a{display:inline-block}.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem;margin:.8rem 0}.kpi{padding:.65rem .8rem;border:1px solid var(--line);border-radius:10px;background:#f7faf9;font-size:.86rem;color:var(--muted)}.kpi strong{display:block;font-size:1.35rem;color:var(--ink);font-variant-numeric:tabular-nums}.bar-item{display:grid;grid-template-columns:minmax(60px,.65fr) minmax(68px,1.1fr) 61px;gap:.5rem;align-items:center;padding:.35rem 0;font-size:.91rem}.track{height:10px;position:relative;border-radius:8px;background:#edf2f1}.fill{display:block;height:100%;border-radius:8px;background:#ad5142}.bar-item output{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}.timeline{list-style:none;padding:0;margin:0}.timeline li{border-top:1px solid var(--line);padding:.65rem 0}.timeline li:first-child{border-top:0}.timeline time{display:block;color:var(--teal);font-weight:750;font-size:.88rem}.timeline p{margin:0}.checks{margin:.3rem 0 .1rem;padding-left:1.25rem}.checks li+li{margin-top:.35rem}.tool-row{display:flex;align-items:center;gap:.5rem 1rem;flex-wrap:wrap}.tool-row h3{margin:0}select,input{color:var(--ink);border:1px solid #afc8c4;border-radius:8px;background:var(--paper);padding:.38rem .55rem;min-width:0}input{width:100%}label{display:block;font-weight:650}.fields{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}.fields span{display:block;color:var(--muted);font-size:.88rem;margin-bottom:.2rem}.button{background:var(--dark);color:white;border:0;border-radius:8px;padding:.48rem .8rem;font-weight:670}.button:hover{background:var(--teal)}.model-output{font-size:1.8rem;font-weight:750;display:block;color:var(--teal);font-variant-numeric:tabular-nums;margin-top:.45rem}.model-status{display:block;color:var(--muted)}.midpoint{background:#e6f2ef}.purpose{display:block;margin-bottom:.45rem;color:var(--teal);font-size:.9rem;font-weight:720}.skill{margin-top:.65rem}.skill p{margin:.42rem 0}.skill summary{cursor:pointer;color:var(--teal);font-weight:740}.prompt{background:#f1f6f5;border:1px solid var(--line);padding:.55rem .65rem;border-radius:8px;overflow-wrap:anywhere}.copy-status{font-size:.86rem;color:var(--muted)}.source-details{margin-top:1rem;border-top:1px solid var(--line);padding-top:.7rem}.source-details summary{cursor:pointer;color:var(--teal);font-weight:720}svg{display:block;width:100%;height:auto;max-height:215px;margin:.4rem 0}svg text{font-family:inherit;fill:#496267;font-size:12px}.day-values{display:flex;gap:.35rem 1rem;flex-wrap:wrap;font-size:.87rem;margin-bottom:.45rem}.day-values small{color:var(--muted);font-size:.82rem}.day-values b{display:block;font-variant-numeric:tabular-nums}footer{padding:1.25rem 0 2rem;color:var(--muted);font-size:.875rem}.footnote{margin:.6rem 0 0;font-size:.87rem;color:var(--muted)}
+@media(max-width:760px){.wrap{width:calc(100% - 28px)}.grid,.cards{grid-template-columns:1fr}.card{padding:.9rem}.cards{gap:.65rem}nav{display:flex;flex-wrap:wrap}nav a{flex:1 1 auto;font-size:.89rem}nav a:first-child{flex-basis:27%}.quote th,.quote td{padding:.48rem .27rem}header .wrap{min-height:50px}}@media(max-width:390px){.kpi{padding:.5rem}.kpi strong{font-size:1.12rem}.bar-item{gap:.35rem}.quote th,.quote td{font-size:.83rem}}@media print{header,nav,.button{display:none}.wrap{width:100%}.card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a href="#weekly">AI 投顾看板</a><time datetime="2026-12-02">行情截至 2026.12.02</time></div></header>
+<main class="wrap">
+<div class="intro"><h1>AI 投顾看板</h1><p>从全球周报和行业观点，到 A 股盘后复盘与估值试算。</p></div>
+<nav aria-label="研究栏目">
+<a href="#weekly" aria-current="page">周度研报</a><a href="#industry">行业周度观点</a><a href="#daily">市场每日复盘</a><a href="#valuation">公司估值模型</a><a href="#skills">技能库</a>
+</nav>
+<noscript><p>开启 JavaScript 可切换研究栏目并使用估值试算。</p></noscript>
+<section id="weekly" aria-labelledby="weekly-title">
+<div class="heading"><h2 id="weekly-title">全球市场与宏观周报</h2><p class="meta">完整周　11/23–11/27（对比 11/20 当地收盘）　·　周后信息更新至 12/02</p></div>
+<div class="callout"><h3>全球股市反弹，A 股增量集中在周五和科技板块</h3><p>上周创业板、科创 50 明显领先沪深 300，且两者周五单日涨幅均超过全周。美国主要股指与日经 225 同周上涨。中国 11 月制造业生产在扩张区间，新订单仍低于 50。短线风险偏好已有修复，后续由大盘表现和需求数据验证持续性。</p></div>
+<div class="grid"><article class="card"><div class="tool-row"><h3>交易日收盘走势</h3><label><span>指数</span> <select id="weekly-index" aria-controls="weekly-chart day-values"><option>上证指数</option><option>深证成指</option><option>创业板指</option><option>沪深300</option><option>科创50</option></select></label></div><svg id="weekly-chart" viewBox="0 0 528 183" role="img" aria-label="上证指数逐日收盘"></svg><div class="day-values" id="day-values" aria-live="polite"></div><p class="caption">A 股各交易日收盘点位。11/20 为周涨幅基期。</p><details class="source-details sources"><summary>查看逐日行情与周报来源</summary><div class="source-list"><a href="https://flash.jin10.com/detail/20261120150241840800">11/20</a><a href="https://news.10jqka.com.cn/20261123/c682101377.shtml">11/23</a><a href="https://finance.eastmoney.com/a/202611243938405257.html">11/24</a><a href="https://runchengxie.github.io/quant-intel-pages/reports/2026-11-25-evening/">11/25</a><a href="https://stock.cngold.org/c/2026-11-26/c10905991.html">11/26</a><a href="https://news.10jqka.com.cn/20261127/c682296170.shtml">11/27</a><a href="https://www.sse.com.cn/aboutus/mediacenter/conference/c/10839279/files/48e2348d45b64de68e8cdc0c213af6e1.pdf">上交所周报</a></div></details></article>
+<article class="card"><h3>全球股市周涨幅</h3><div id="weekly-bars" aria-label="主要股指周涨幅"></div><p class="footnote">价格指数，本币计价。美国 11/26 休市，11/27 提前收盘。</p><div class="source-list sources"><a href="https://search.sbisec.co.jp/v2/popwin/info/fund/report/fund_shiryou_market_261130_04.pdf#page=2">三井住友 DS 周报</a><a href="https://www.cls.cn/detail/2546659">财联社港股周报</a></div></article></div>
+<div class="grid full"><article class="card"><h3>宏观基本面与政策</h3><p><strong>国内生产改善快于订单。</strong> 11 月制造业 PMI 49.4（+0.1 个百分点）、生产 50.5、新订单 49.4，非制造业商务活动 49.7。数据于 11/30 公布，可用于判断本周需求。</p><p><strong>美国增长上修，通胀仍有压力。</strong> 11/25 公布美国三季度实际 GDP 季调环比折年率 4.3%，较初值上修 0.9 个百分点。10 月核心 PCE 价格同比上涨 3.3%。关注就业和通胀能否改变利率预期。</p><p><strong>资本市场改革看实施。</strong> 11/27 国常会研究深化资本市场投融资综合改革。后续观察细则与成交变化。</p><div class="source-list sources"><a href="https://www.stats.gov.cn/sj/zxfb/202611/t20261130_1965955.html">国家统计局 PMI</a><a href="https://www.csrc.gov.cn/csrc/c100028/c7673432/content.shtml">证监会政策消息</a><a href="https://www.bea.gov/sites/default/files/2026-11/gdp3q26-2nd.pdf">美国 BEA GDP</a><a href="https://www.bea.gov/news/2026/personal-income-and-outlays-October-2026">美国 BEA PCE</a></div></article>
+<article class="card"><h3>重点日历 · 北京时间</h3><ul class="timeline"><li><time datetime="2026-12-04T21:30:00+08:00">12/04 21:30</time><p>美国 11 月非农。关注就业、失业率与工资是否指向同一方向。</p></li><li><time datetime="2026-12-09T09:30:00+08:00">12/09 09:30</time><p>中国 11 月 CPI/PPI。结合订单和工业品价格看需求修复。</p></li><li><time datetime="2026-12-10T03:00:00+08:00">12/10 03:00、03:30、21:30</time><p>美联储决议及预测、发布会、美国 11 月 CPI。关注美元与美债利率反应。</p></li></ul><div class="source-list sources"><a href="https://www.stats.gov.cn/xw/tjxw/tzgg/202512/t20251224_1962137.html">统计局日程</a><a href="https://www.federalreserve.gov/newsevents/2026-december.htm">美联储日程</a><a href="https://www.bls.gov/schedule/2026/">BLS 日程</a></div></article></div>
+<article class="card full"><h3>下周观察</h3><ol class="checks"><li>上周行情由周五集中推动。先看两市成交与沪深 300 能否接力，再判断反弹是否向其他行业扩散。</li><li>将国内 CPI、PPI 与 PMI 新订单放在一起看。若价格改善而订单仍偏弱，继续核对利润修复是否只集中在少数行业。</li><li>非农和美国 CPI 发布后核对美债利率、美元与科技股。如果利率和美元同时上行，关注高估值成长板块的价格反应。</li></ol><a class="sources" href="#skills/reports">查看研报查询工作流</a></article>
+</section>
+<section id="industry" aria-labelledby="industry-title" hidden>
+<div class="heading"><h2 id="industry-title">行业周度观点</h2><p class="meta">11/27 周度期次　·　公开基本面补充至 11/30</p></div>
+<div class="callout"><h3>科技领涨有盈利线索，汽车仍要看去库存</h3><p>上周通信、电子和机械设备领跑申万一级行业。公开利润数据中，电子和有色冶炼增长较快，汽车制造利润下降。行情与盈利的统计分类不同，结合各行业单独核对。</p></div>
+<div class="cards"><article class="card"><span class="purpose">电子与通信</span><h3>观察订单兑现</h3><p>申万通信周涨 <strong class="gain">17.52%</strong>、电子 <strong class="gain">9.97%</strong>。前 10 个月电子设备制造利润同比 +100.9%，电子制造增加值 +16.2%，集成电路产量 +23.0%。</p><p><strong>验证：</strong>后续订单、出口交货值和利润率能否同步改善。</p></article><article class="card"><span class="purpose">有色金属</span><h3>跟踪价格与销量</h3><p>前 10 个月有色金属冶炼及压延加工利润同比 +71.7%。利润上行的延续性取决于售价、销量与原料成本。</p><p><strong>验证：</strong>金属价格、库存及企业单位毛利是否一致。</p></article><article class="card"><span class="purpose">汽车制造</span><h3>关注库存与利润</h3><p>前 10 个月汽车制造利润同比 −26.0%。11 月经销商库存预警指数 68.2%，环比升 6.0 个百分点。</p><p><strong>验证：</strong>终端销量、渠道库存与促销后单车盈利。</p></article></div>
+<article class="card"><h3>行业表现对照</h3><p>上周申万一级行业 24 涨、7 跌。机械设备 +8.31%，石油石化 −1.87%、煤炭 −1.41%、银行 −1.39%。同期沪深 300 +2.74%。</p><div class="source-list sources"><a href="https://jinguxun.com/article/news/11156304">东吴研究公开周度统计</a><a href="https://www.stats.gov.cn/sj/zxfb/202611/t20261127_1965949.html">国家统计局工业利润</a><a href="https://www.miit.gov.cn/gxsj/tjfx/dzxx/art/2026/art_57f0dbad17e14e5c8863bcf68d37ba43.html">工信部电子制造</a><a href="https://www.cada.cn/Data/info_85_10602.html">汽车流通协会</a><a href="#skills/industry-skill">查看行业工作流</a></div></article>
+</section>
+<section id="daily" aria-labelledby="daily-title" hidden>
+<div class="heading"><h2 id="daily-title">市场每日复盘</h2><p class="meta">最新完整 A 股交易日　2026/12/02 15:00 北京时间</p></div>
+<div class="callout"><h3>缩量修复，科技偏强与大盘偏弱同时出现</h3><p>科创 50 涨 1.90%，沪深 300 跌 0.15%，两者相差 2.05 个百分点。两市成交约 1.82 万亿元，较前一日少 814 亿元。观察次日成交能否回升，以及大盘宽基是否跟上。</p></div>
+<div class="grid"><article class="card"><h3>指数收盘</h3><div class="table-wrap"><table class="quote"><thead><tr><th scope="col">指数</th><th scope="col">收盘点位</th><th scope="col">日涨跌</th></tr></thead><tbody><tr><td>上证指数</td><td>3,667.76</td><td class="gain">+0.40%</td></tr><tr><td>深证成指</td><td>11,062.43</td><td class="gain">+0.55%</td></tr><tr><td>创业板指</td><td>2,484.30</td><td class="gain">+0.62%</td></tr><tr><td>沪深300</td><td>4,076.09</td><td class="loss">−0.15%</td></tr><tr><td>科创50</td><td>1,397.74</td><td class="gain">+1.90%</td></tr></tbody></table></div></article>
+<article class="card"><h3>板块与海外</h3><p>GPU、PCB、光通信活跃，工程机械和新能源车链部分方向走弱。若科技上涨但成交和宽基跟进有限，可继续按局部轮动观察。</p><p>美国 12/02 当地收盘，标普 500 跌 0.04%，纳斯达克综合约跌 0.4%。观察外盘科技波动是否影响下一交易日的 A 股科技和港股。</p><div class="source-list sources"><a href="https://english.news.cn/20261202/ccbf506ae305471098607dd47e35e8b8/c.html">新华社 A 股收盘</a><a href="https://finance.eastmoney.com/a/202612023945319284.html">澎湃新闻盘面</a><a href="https://m.cngold.org/stock/xw10918271.html">补充指数行情</a><a href="https://apnews.com/article/c1173ba9d2de1ad739902e9b68c62b5e">美联社美股收盘</a><a href="#skills/daily-skill">查看盘后工作流</a></div></article></div>
+</section>
+<section id="valuation" aria-labelledby="valuation-title" hidden>
+<div class="heading"><h2 id="valuation-title">公司估值模型</h2><p class="meta">宁德时代 · 300750.SZ　·　财务截至 2026/09/30，股价截至 12/02</p></div>
+<div class="callout"><h3>收入提升快于利润，重点跟踪单位盈利与回款</h3><p>三季度营收同比 +58.58%，归母净利同比 +14.54%，前三季度经营现金流同比 −23.60%。在收入扩张情景下，用毛利率、回款与现金流校验净利润增长假设。</p></div>
+<div class="grid"><article class="card"><h3>财报与滚动基数</h3><div class="table-wrap"><table class="quote"><thead><tr><th scope="col">指标</th><th scope="col">2025 全年</th><th scope="col">2026 前三季</th><th scope="col">近 12 个月</th></tr></thead><tbody><tr><td>营收（亿元）</td><td>4,237.02</td><td>4,421.37</td><td>5,827.67</td></tr><tr><td>归母净利（亿元）</td><td>722.01</td><td>645.30</td><td>876.97</td></tr><tr><td>每股收益（元）</td><td>16.14</td><td>14.13</td><td>18.95*</td></tr></tbody></table></div><div class="kpis"><div class="kpi">收盘价<strong>¥212.80</strong></div><div class="kpi">股本基数<strong>46.27 亿股</strong></div><div class="kpi">参考滚动 P/E<strong>约 11.23 倍</strong></div></div><p class="caption">* 近 12 个月 = 2025 全年 + 2026 前三季 − 2025 前三季。滚动每股收益按期末股本简估，表中其余 EPS 为财报披露的基本 EPS。</p><div class="source-list sources"><a href="https://disc.static.szse.cn/download/disc/disk03/finalpage/2026-03-10/f019f96b-b960-410b-b88f-08838a36d81b.PDF#page=11">深交所年报</a><a href="https://disc.static.szse.cn/download/disc/disk03/finalpage/2026-10-21/0b788700-eb1b-45d1-a7a9-c6e5646b386b.PDF">深交所三季报</a><a href="https://longbridge.com/zh-CN/quote/300750.SZ">长桥行情</a></div></article>
+<article class="card"><h3>估值情景试算</h3><div class="fields"><label><span>下期归母净利变化（%）</span><input id="growth" type="number" min="-100" max="300" step="1" value="0" inputmode="decimal"></label><label><span>假设市盈率（倍）</span><input id="multiple" type="number" min="1" max="100" step="0.01" value="11.23" inputmode="decimal"></label></div><output id="model-result" class="model-output" aria-live="polite"></output><output id="model-detail" class="model-status"></output><p class="footnote">每股情景值 = 876.97236 亿元 ×（1 + 净利变化率）÷ 46.27250 亿股 × 假设市盈率。数值由输入假设决定。</p><div class="table-wrap"><table class="quote" id="sensitivity" aria-label="净利增速敏感性"></table></div><a class="sources" href="#skills/value-skill">查看估值工作流</a></article></div>
+</section>
+<section id="skills" aria-labelledby="skills-title" hidden>
+<div class="heading"><h2 id="skills-title">华泰行知技能库</h2><p class="meta">可复制给已配置华泰行知的本地 Codex 使用。页面展示公开资料与自主测算。</p></div>
+<div class="grid">
+<article class="card" id="reports"><h3>专业研报查询</h3><p>按日期、行业和关键词核对外发期次，提炼周度主线与后续验证点。本次已核对 11/23–12/02 策略区间。</p><details class="skill"><summary>打开任务模板</summary><p class="prompt">用华泰行知专业研报查询，在指定时间范围查找策略与宏观研报。记录外发日期、观点所用数据的截止日、关键假设及后续验证指标。把公开证据与内部参考分别归档。</p><button class="button" type="button">复制任务</button> <span class="copy-status" role="status"></span></details></article>
+<article class="card" id="industry-skill"><h3>行业周度观点</h3><p>逐行业核对观点期次、景气依据与后续催化。本次已核对 11/27 行业周度期次。</p><details class="skill"><summary>打开任务模板</summary><p class="prompt">用华泰行知行业周度观点，核对最新一期和上期，并按行业列出主要变化、支持数据及改变判断的条件。结合统计部门或产业协会的公开资料复核。</p><button class="button" type="button">复制任务</button> <span class="copy-status" role="status"></span></details></article>
+<article class="card" id="daily-skill"><h3>市场每日复盘</h3><p>按宽基、成交、强弱行业和新增事件进行盘后复盘。本次已核对 12/02 期。</p><details class="skill"><summary>打开任务模板</summary><p class="prompt">用华泰行知市场每日复盘，读取最近完整 A 股交易日，核对所用市场及截止日期。对比前一交易日成交、主要指数及行业，归纳两条变化和下一交易日验证点。</p><button class="button" type="button">复制任务</button> <span class="copy-status" role="status"></span></details></article>
+<article class="card" id="value-skill"><h3>公司估值模型</h3><p>对照公司披露维度，区分实际与预测，检查营收、净利、EPS 和模型期次。本次已核对宁德时代模型可用。</p><details class="skill"><summary>打开任务模板</summary><p class="prompt">用华泰行知公司估值模型，查找指定上市公司最新模型期次和统计口径。把公开财务实绩和研究预测分别记录，说明 EPS、股本和估值敏感性。公开输出使用发行人原始披露与独立假设。</p><button class="button" type="button">复制任务</button> <span class="copy-status" role="status"></span></details></article>
+</div></section>
+<footer>研究观察与情景测算。市场有风险，投资需谨慎。</footer>
+</main>
+<script>
+const sectionIds = ['weekly', 'industry', 'daily', 'valuation', 'skills'];
+const navigation = [...document.querySelectorAll('nav a')];
+function route() {
+  const [section, detail] = location.hash.slice(1).split('/');
+  const active = sectionIds.includes(section) ? section : 'weekly';
+  for (const id of sectionIds) document.getElementById(id).hidden = id !== active;
+  for (const link of navigation) {
+    if (link.hash === `#${active}`) link.setAttribute('aria-current', 'page');
+    else link.removeAttribute('aria-current');
+  }
+  const target = active === 'skills' && detail && document.getElementById(detail);
+  if (target && target.closest('section').id === active) {
+    target.querySelector('details').open = true;
+    target.scrollIntoView({block: 'center'});
+  } else window.scrollTo(0, 0);
+}
+window.addEventListener('hashchange', route);
+route();
+
+const dates = ['11/20','11/23','11/24','11/25','11/26','11/27'];
+const prices = {
+  '上证指数': [3533.79,3538.95,3548.37,3476.47,3476.88,3606.49],
+  '深证成指': [10256.39,10454.37,10423.60,10086.36,10084.04,10814.02],
+  '创业板指': [2212.13,2280.20,2278.99,2183.58,2189.82,2443.96],
+  '沪深300': [3954.57,3958.29,3963.82,3898.24,3900.55,4063.06],
+  '科创50': [1231.09,1227.89,1250.09,1186.14,1169.99,1346.25]
+};
+const formats = new Intl.NumberFormat('zh-CN', {minimumFractionDigits:2, maximumFractionDigits:2});
+const percent = value => `${value >= 0 ? '+' : '−'}${Math.abs(value).toFixed(2)}%`;
+const selector = document.getElementById('weekly-index');
+function plot() {
+  const name = selector.value;
+  const values = prices[name];
+  const low = Math.min(...values);
+  const high = Math.max(...values);
+  const points = values.map((value, i) => [26 + i * 94, 138 - (value - low) / (high - low) * 105]);
+  const svg = document.getElementById('weekly-chart');
+  svg.setAttribute('aria-label', `${name} 11月20至27日逐日收盘走势图`);
+  const grid = [33, 85.5, 138].map(y => `<line x1="26" y1="${y}" x2="496" y2="${y}" stroke="#dce6e5"/>`).join('');
+  const coords = points.map(point => point.join(',')).join(' ');
+  const dots = points.map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="4.4" fill="#086b62"><title>${dates[i]} ${formats.format(values[i])}</title></circle><text x="${x}" y="164" text-anchor="middle">${dates[i]}</text>`).join('');
+  svg.innerHTML = `${grid}<polyline points="${coords}" fill="none" stroke="#086b62" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>${dots}`;
+  document.getElementById('day-values').innerHTML = dates.map((date, i) => `<span><small>${date}</small><b>${formats.format(values[i])}</b></span>`).join('');
+}
+selector.addEventListener('change', plot);
+plot();
+const weeklyBars = [['纳指综合',6.68],['标普500',5.60],['日经225',4.03],['恒生科技',3.61],['欧洲STOXX 600',2.91],['恒生指数',1.27]];
+for (const [name, values] of Object.entries(prices)) {
+  weeklyBars.push([name, (values.at(-1) / values[0] - 1) * 100]);
+}
+weeklyBars.sort((a, b) => b[1] - a[1]);
+document.getElementById('weekly-bars').innerHTML = weeklyBars.map(([label,value]) => `<div class="bar-item"><span>${label}</span><span class="track" aria-hidden="true"><span class="fill" style="width:${value / weeklyBars[0][1] * 100}%"></span></span><output class="gain">${percent(value)}</output></div>`).join('');
+
+const growth = document.getElementById('growth');
+const multiple = document.getElementById('multiple');
+const valueOutput = document.getElementById('model-result');
+const modelDetail = document.getElementById('model-detail');
+const matrix = document.getElementById('sensitivity');
+const trailingEps = 876.97236 / 46.27250;
+function calculate() {
+  if (!growth.value || !multiple.value || !growth.validity.valid || !multiple.validity.valid) {
+    valueOutput.textContent = '等待有效输入';
+    modelDetail.textContent = '归母净利变化 −100% 到 300%，市盈率 1 到 100 倍。净利变化请按整个百分点输入。';
+    matrix.innerHTML = '';
+    return;
+  }
+  const change = growth.valueAsNumber;
+  const factor = multiple.valueAsNumber;
+  const earnings = trailingEps * (1 + change / 100);
+  valueOutput.textContent = `¥${formats.format(earnings * factor)}`;
+  modelDetail.textContent = `情景每股收益 ¥${formats.format(earnings)} · 假设 P/E ${formats.format(factor)} 倍`;
+  const changes = [...new Set([Math.max(-100, change - 5), change, Math.min(300, change + 5)])];
+  const rows = changes.map(item => `<tr${item === change ? ' class="midpoint"' : ''}><td>${percent(item)}</td><td>¥${formats.format(trailingEps * (1 + item / 100) * factor)}</td></tr>`).join('');
+  matrix.innerHTML = `<thead><tr><th scope="col">净利变化</th><th scope="col">每股情景值</th></tr></thead><tbody>${rows}</tbody>`;
+}
+growth.addEventListener('input', calculate);
+multiple.addEventListener('input', calculate);
+calculate();
+
+for (const button of document.querySelectorAll('.skill button')) {
+  button.addEventListener('click', async () => {
+    const prompt = button.parentElement.querySelector('.prompt');
+    const feedback = button.nextElementSibling;
+    try {
+      await navigator.clipboard.writeText(prompt.textContent);
+      feedback.textContent = '已复制';
+    } catch {
+      const range = document.createRange();
+      range.selectNodeContents(prompt);
+      const selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      feedback.textContent = '文字已选中，可手动复制';
+    }
+  });
+}
+</script>
+</body>
+</html>
